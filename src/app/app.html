@@ -1,0 +1,97 @@
+<main class="container">
+  <div class="row">
+    <div class="offset-3 col-6">
+      <form  #studentForm="ngForm" class="border p-3" (ngSubmit)="saveStudent()">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            [(ngModel)]="formStudent.email"
+            name="email"
+            placeholder="Scrivi la tua Email"
+            email
+            required
+            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+            #emailField="ngModel"
+          />
+          @if (emailField.errors?.pattern) {
+              <p class="form-text">Il formato della email è sbagliato</p>
+          }
+          @if(emailField.errors?.required 
+          && emailField.touched){
+            <p class="form-text">Il campo email è obligatorio</p>
+          }
+          
+        </div>
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="name"
+            placeholder="Scrivi il tuo Nome"
+            [(ngModel)]="formStudent.name"
+            name="name"
+            required
+            #nameFild="ngModel"
+          />
+          @if(nameFild.errors?.required 
+          && nameFild.touched){
+            <p class="form-text">Il campo name è obligatorio</p>
+          }
+        </div>
+        <div class="mb-3">
+          <label for="lastname" class="form-label">Lastname</label>
+          <input
+            type="text"
+            class="form-control"
+            id="lastname"
+            placeholder="Scrivi il tuo Cognome"
+            [(ngModel)]="formStudent.lastname"
+            name="lastname"
+            required
+            #lastnameFild="ngModel"
+          />
+          @if(lastnameFild.errors?.required 
+          && lastnameFild.touched){
+            <p class="form-text">Il campo lastname è obligatorio</p>
+          }
+        </div>
+        <div class="mb-3">
+          <label for="age" class="form-label">Age</label>
+          <input
+            type="number"
+            class="form-control"
+            id="age"
+            placeholder="Scrivi la tua età"
+            [(ngModel)]="formStudent.age"
+            name="age"
+            required
+            #ageFild="ngModel"
+          />
+          @if(ageFild.errors?.required 
+          && ageFild.touched){
+            <p class="form-text">Il campo age è obligatorio</p>
+          }
+        </div>
+        <button [disabled]="studentForm.invalid" type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <app-table [studentList]="listaStudenti"/>
+    </div>
+  </div>
+</main>
+
+{{formStudent | json}}
+
+<button type="button" (click)="updateStudent()">Update Student</button>
+
+
+
+
+
